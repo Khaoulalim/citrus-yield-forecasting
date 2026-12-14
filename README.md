@@ -1,6 +1,6 @@
 # Citrus harvest forecasting – Les Domaines Agricoles
 
-Kaggle competition (December 2025 – January 2026): forecast the harvest tonnage of each orchard plot for **Les Domaines Agricoles**, one of Morocco's largest agricultural groups.
+Kaggle competition (December 2025 – January 2026): forecast the harvest tonnage of each orchard plot for **Les Domaines Agricoles**.
 
 ## The problem
 For each harvest of each plot, predict the tonnage picked (kg). The data covers **5 seasons (2020/21 to 2024/25), 5 regions and about 290 plots**:
