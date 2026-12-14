@@ -24,6 +24,17 @@ For each harvest of each plot, predict the tonnage picked (kg). The data covers 
 4. **Target**: yield per hectare, converted back to tonnage with the active surface of the plot (plot sizes vary a lot).
 5. **Models**: Random Forest, XGBoost and CatBoost (MAE loss), compared on a **time-based validation** (last season held out); the best one is retrained on all seasons.
 
+## Results
+Time-based validation: trained on the 2020/21 to 2022/23 seasons, evaluated on the **2023/24 season (391 harvests)**, mean absolute error on tonnage:
+
+| Model | MAE (kg per harvest) |
+|---|---|
+| **XGBoost** | **33,700** |
+| Random Forest | 33,824 |
+| CatBoost | 35,679 |
+
+XGBoost gives the lowest error and is retrained on all seasons to produce the final submission.
+
 ## Repository
 ```
 citrus_yield_forecasting.ipynb   full pipeline: cleaning → features → validation → submission
@@ -35,7 +46,7 @@ data/                            competition files go here (not included)
 ```bash
 pip install -r requirements.txt
 # copy the competition files into data/:
-# train.csv, test.csv, Irrigation.csv, "Apports N.P.K.csv", Parcellaire.csv, climat.csv, pluit.csv
+# train.csv, test.csv, Irrigation*.csv (all parts), "Apports N.P.K.csv", Parcellaire.csv, BD_Climat_Domaines.xlsx
 jupyter notebook citrus_yield_forecasting.ipynb
 ```
 
